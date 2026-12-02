@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PD IPARI Kabupaten Bangkalan</title>
+  <!-- Tailwind CSS & Ionicons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+      --primary-sidebar: #0d5c63;
+      --primary-sidebar-dark: #09474d;
+      --bg-content: #f8fafc;
+      --active-tab-bg: #f8fafc;
+      --active-tab-text: #0d5c63;
+      --radius-tab: 24px;
+      --ios-easing: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    
+    * {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    body {
+      background-color: var(--primary-sidebar);
+      color: #334155;
+    }
+
+    .sidebar-container {
+      background: linear-gradient(180deg, var(--primary-sidebar) 0%, var(--primary-sidebar-dark) 100%);
+    }
+
+    .main-wrapper {
+      background-color: var(--bg-content);
+      border-top-left-radius: 32px;
+      border-bottom-left-radius: 32px;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (max-width: 767px) {
+      .main-wrapper {
+        border-radius: 0;
+      }
+    }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.75);
+      border-top-left-radius: var(--radius-tab);
+      border-bottom-left-radius: var(--radius-tab);
+      transition: color 0.3s var(--ios-easing), background 0.3s var(--ios-easing);
+      margin-left: 12px;
+    }
+
+    .nav-item:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-item.active {
+      background-color: var(--active-tab-bg);
+      color: var(--active-tab-text) !important;
+      font-weight: 800;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      top: -24px;
+      right: 0;
+      width: 24px;
+      height: 24px;
+      background-color: transparent;
+      border-bottom-right-radius: 24px;
+      box-shadow: 8px 8px 0 8px var(--active-tab-bg);
+      pointer-events: none;
+    }
+
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: -24px;
+      right: 0;
+      width: 24px;
+      height: 24px;
+      background-color: transparent;
+      border-top-right-radius: 24px;
+      box-shadow: 8px -8px 0 8px var(--active-tab-bg);
+      pointer-events: none;
+    }
+
+    .nav-item ion-icon {
+      font-size: 20px;
+      transition: transform 0.3s var(--ios-easing);
+    }
+
+    .nav-item.active ion-icon {
+      transform: scale(1.15);
+      color: var(--primary-sidebar);
+    }
+
+    .app-card {
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.03), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      border: 1px solid #e2e8f0;
+    }
+
+    .ios-pill {
+      border-radius: 9999px;
+      transition: all 0.2s var(--ios-easing);
+    }
+    .ios-pill:active {
+      transform: scale(0.95);
+    }
+
+    .page-section {
+      transition: opacity 0.35s var(--ios-easing), transform 0.35s var(--ios-easing);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row overflow-x-hidden">
+
+  <!-- ==================== SCREEN 1: LOGIN PAGE ==================== -->
+  <div id="screen-login" class="fixed inset-0 z-50 flex items-center justify-center p-4 sidebar-container">
+    <div class="app-card w-full max-w-md p-8 text-slate-800 relative z-10 space-y-6">
+      <div class="text-center">
+        <img src="https://lh3.googleusercontent.com/d/11oiYTTWsK9xvFG6oW7z2fie1RADI9Xiv" alt="Logo IPARI" class="w-20 h-20 mx-auto mb-3 object-contain drop-shadow-md">
+        <h1 class="text-2xl font-extrabold text-slate-800 tracking-tight">PD IPARI BANGKALAN</h1>
+        <p class="text-xs text-slate-400 font-semibold mt-1">Sistem Informasi & Digitalisasi Organisasi</p>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Nama Penyuluh</label>
+          <select id="login-user-select" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs font-semibold focus:ring-2 focus:ring-teal-600 outline-none">
+            <option value="">-- Memuat data penyuluh... --</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Password</label>
+          <input type="password" id="login-password" placeholder="Default: 123456 / 4 Digit NIK Belakang" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs font-semibold focus:ring-2 focus:ring-teal-600 outline-none">
+        </div>
+
+        <button id="btn-login" onclick="handleLogin()" class="w-full bg-teal-700 hover:bg-teal-800 disabled:bg-slate-400 text-white font-bold py-3.5 rounded-xl shadow-lg transition active:scale-95 flex items-center justify-center gap-2 text-xs">
+          <span id="btn-login-text">MASUK DASHBOARD</span>
+          <ion-icon name="arrow-forward-sharp"></ion-icon>
+        </button>
+        <p id="login-error" class="text-rose-500 text-xs text-center font-medium hidden"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN DASHBOARD LAYOUT ==================== -->
+  <div id="screen-dashboard" class="hidden flex-1 flex-col md:flex-row w-full min-h-screen">
+    
+    <!-- SIDEBAR LEFT (PC & TABLET) -->
+    <aside class="w-full md:w-64 sidebar-container text-white flex-shrink-0 flex flex-col justify-between pt-6 pb-6 hidden md:flex min-h-screen sticky top-0 h-screen z-20">
+      <div>
+        <div class="flex items-center gap-3 px-6 pb-6 mb-4 border-b border-white/10">
+          <img src="https://lh3.googleusercontent.com/d/11oiYTTWsK9xvFG6oW7z2fie1RADI9Xiv" class="w-10 h-10 object-contain drop-shadow" alt="Logo">
+          <div>
+            <h2 class="font-extrabold text-base leading-tight tracking-wide">PD IPARI</h2>
+            <p class="text-[10px] text-teal-200 font-bold tracking-wider">KAB. BANGKALAN</p>
+          </div>
+        </div>
+
+        <nav class="space-y-1.5 pr-0">
+          <button onclick="switchTab('profil')" id="nav-profil" class="nav-item active">
+            <ion-icon name="person-sharp"></ion-icon>
+            <span>Profil</span>
+          </button>
+          <button onclick="switchTab('sekretariat')" id="nav-sekretariat" class="nav-item">
+            <ion-icon name="document-text-sharp"></ion-icon>
+            <span>Sekretariat</span>
+          </button>
+          <button onclick="switchTab('struktur')" id="nav-struktur" class="nav-item">
+            <ion-icon name="git-network-sharp"></ion-icon>
+            <span>Struktur Organisasi</span>
+          </button>
+          <button onclick="switchTab('bidang')" id="nav-bidang" class="nav-item">
+            <ion-icon name="grid-sharp"></ion-icon>
+            <span>Bidang-Bidang</span>
+          </button>
+          <button onclick="switchTab('kua')" id="nav-kua" class="nav-item">
+            <ion-icon name="business-sharp"></ion-icon>
+            <span>Tempat Tugas</span>
+          </button>
+          <button onclick="switchTab('agenda')" id="nav-agenda" class="nav-item">
+            <ion-icon name="calendar-sharp"></ion-icon>
+            <span>Agenda Kegiatan</span>
+          </button>
+          <button onclick="switchTab('notulensi')" id="nav-notulensi" class="nav-item">
+            <ion-icon name="clipboard-sharp"></ion-icon>
+            <span>Notulensi Rapat</span>
+          </button>
+          <button onclick="switchTab('materi')" id="nav-materi" class="nav-item">
+            <ion-icon name="library-sharp"></ion-icon>
+            <span>Materi Penyuluhan</span>
+          </button>
+          <button onclick="switchTab('tutorial')" id="nav-tutorial" class="nav-item">
+            <ion-icon name="help-buoy-sharp"></ion-icon>
+            <span>Tutorial & Layanan</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="px-6 pt-4 border-t border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-3 overflow-hidden">
+          <div id="side-avatar" class="w-9 h-9 rounded-full bg-white/20 text-white flex items-center justify-center font-bold text-xs flex-shrink-0 border border-white/30">P</div>
+          <span id="side-nama" class="text-xs truncate font-semibold text-white">Penyuluh</span>
+        </div>
+        <button onclick="handleLogout()" title="Keluar" class="text-teal-200 hover:text-rose-300 text-xl transition active:scale-90">
+          <ion-icon name="log-out-sharp"></ion-icon>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MOBILE TOP BAR -->
+    <header class="md:hidden sidebar-container text-white p-4 flex items-center justify-between sticky top-0 z-30 shadow-md">
+      <div class="flex items-center gap-2.5">
+        <img src="https://lh3.googleusercontent.com/d/11oiYTTWsK9xvFG6oW7z2fie1RADI9Xiv" class="w-8 h-8 object-contain" alt="Logo">
+        <span class="font-bold text-xs tracking-wide">PD IPARI BANGKALAN</span>
+      </div>
+      <button onclick="handleLogout()" class="text-white text-2xl active:scale-90"><ion-icon name="log-out-sharp"></ion-icon></button>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-wrapper flex-1 p-4 md:p-10 overflow-y-auto max-w-7xl mx-auto w-full space-y-6 min-h-screen pb-24 md:pb-10">
+
+      <!-- ================= PAGE 1: PROFIL & CAPSUL KUA ================= -->
+      <section id="page-profil" class="page-section space-y-6">
+        <div class="app-card p-6 bg-gradient-to-r from-teal-800 to-emerald-700 text-white flex flex-col md:flex-row items-center gap-6 relative overflow-hidden">
+          <div class="relative w-24 h-24 rounded-full border-4 border-white/30 overflow-hidden flex-shrink-0 shadow-xl bg-white/20">
+            <img id="user-avatar" src="" class="w-full h-full object-cover hidden" alt="Avatar">
+            <div id="user-avatar-default" class="w-full h-full text-slate-300 flex items-center justify-center">
+              <ion-icon id="user-gender-icon" name="person" class="text-5xl"></ion-icon>
+            </div>
+          </div>
+          <div class="text-center md:text-left flex-1">
+            <span class="bg-white/20 text-[10px] font-bold px-3 py-1 rounded-full text-teal-100 uppercase tracking-wider">Profil Penyuluh Login</span>
+            <h2 id="user-nama" class="text-xl font-bold mt-1">...</h2>
+            <p id="user-nip" class="text-xs text-teal-100">NIP: -</p>
+            <div class="flex flex-wrap gap-2 justify-center md:justify-start mt-3 text-xs">
+              <span id="user-kua" class="bg-black/20 px-3 py-1 rounded-lg">KUA: -</span>
+              <span id="user-status" class="bg-black/20 px-3 py-1 rounded-lg">Status: -</span>
+              <span id="user-hp" class="bg-black/20 px-3 py-1 rounded-lg">WA: -</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-card p-6 space-y-4">
+          <div>
+            <h3 class="font-bold text-slate-800 text-sm mb-1">Daftar Anggota Penyuluh per KUA Kecamatan</h3>
+            <p class="text-xs text-slate-400">Pilih capsul KUA Kecamatan di bawah ini untuk melihat daftar anggota penyuluh bertugas:</p>
+          </div>
+
+          <div id="profil-kua-capsules" class="flex flex-wrap gap-2 pt-1"></div>
+
+          <div id="profil-kua-result" class="hidden mt-4 pt-4 border-t border-slate-100 space-y-3">
+            <div class="flex justify-between items-center">
+              <h4 id="selected-kua-title" class="font-bold text-xs text-teal-800">Daftar Penyuluh</h4>
+              <span id="selected-kua-count" class="text-[10px] bg-teal-100 text-teal-800 font-bold px-2.5 py-0.5 rounded-full">0 Penyuluh</span>
+            </div>
+            <div id="selected-kua-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 2: SEKRETARIAT ================= -->
+      <section id="page-sekretariat" class="page-section hidden space-y-6">
+        <div class="app-card p-6">
+          <h2 class="font-bold text-slate-800 text-base mb-1">Sekretariat Admin (E-Surat PDF & Word)</h2>
+          <p class="text-xs text-slate-400 mb-5">Generate Surat Tugas, Undangan, dan Keterangan Resmi IPARI Bangkalan</p>
+
+          <form onsubmit="event.preventDefault();" class="space-y-4 max-w-2xl">
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+              <label class="block text-xs font-bold text-slate-700">Pilih Format / Mode Pembuatan Surat:</label>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+                <label class="flex items-center gap-2 p-2.5 bg-white rounded-lg border cursor-pointer hover:border-teal-600">
+                  <input type="radio" name="mode-surat" value="full" checked class="text-teal-700">
+                  <div>
+                    <p class="font-bold text-slate-800">Full Otomatis</p>
+                    <p class="text-[10px] text-slate-400">Seluruh isi surat di-generate dari sistem</p>
+                  </div>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 bg-white rounded-lg border cursor-pointer hover:border-teal-600">
+                  <input type="radio" name="mode-surat" value="kerangka" class="text-teal-700">
+                  <div>
+                    <p class="font-bold text-slate-800">Kop, Nomor & TTD Stempel</p>
+                    <p class="text-[10px] text-slate-400">Hanya kerangka resmi, isi disalin manual</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Jenis Surat</label>
+                <select id="surat-jenis" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 font-semibold outline-none">
+                  <option value="Surat Tugas">Surat Tugas Kegiatan Penyuluhan</option>
+                  <option value="Surat Undangan">Surat Undangan Rapat / Binrohtal</option>
+                  <option value="Surat Keterangan">Surat Keterangan Resmi PD IPARI</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Nomor Surat</label>
+                <input type="text" id="surat-nomor" placeholder="Contoh: 045/PD-IPARI/BKL/XI/2026" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 outline-none">
+              </div>
+            </div>
+
+            <div class="text-xs">
+              <label class="block font-bold text-slate-600 mb-1">Penerima / Penyuluh Ditugaskan</label>
+              <select id="surat-penerima" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 font-semibold outline-none">
+              </select>
+            </div>
+
+            <div class="text-xs">
+              <label class="block font-bold text-slate-600 mb-1">Perihal / Agenda Kegiatan</label>
+              <input type="text" id="surat-perihal" placeholder="Contoh: Penugasan Penyuluhan Agama Binrohtal Polres Bangkalan" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 outline-none">
+            </div>
+
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button onclick="prosesSurat('pdf')" type="button" class="flex-1 bg-rose-700 hover:bg-rose-800 text-white font-bold py-3 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-md active:scale-95">
+                <ion-icon name="document-sharp" class="text-base"></ion-icon>
+                <span>Download File PDF</span>
+              </button>
+              <button onclick="prosesSurat('word')" type="button" class="flex-1 bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-md active:scale-95">
+                <ion-icon name="document-text-sharp" class="text-base"></ion-icon>
+                <span>Download File Word (.docx)</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 3: STRUKTUR ORGANISASI ================= -->
+      <section id="page-struktur" class="page-section hidden space-y-6">
+        <div class="app-card p-6">
+          <h2 class="font-bold text-slate-800 text-base mb-2">Struktur Organisasi PD IPARI Kab. Bangkalan</h2>
+          <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200 text-center space-y-4">
+            <div class="inline-block bg-teal-800 text-white p-4 rounded-xl font-bold text-xs shadow-md">
+              KETUA PD IPARI BANGKALAN<br><span class="text-teal-200 font-normal">M. ZAKARIYA, S.Ag., M.Pd.I</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4 max-w-md mx-auto text-xs">
+              <div class="bg-white p-3 rounded-xl border font-semibold shadow-sm">SEKRETARIS<br><span class="text-slate-500 font-normal">Ust. Dahlawi</span></div>
+              <div class="bg-white p-3 rounded-xl border font-semibold shadow-sm">BENDAHARA<br><span class="text-slate-500 font-normal">Intan</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 4: BIDANG-BIDANG ================= -->
+      <section id="page-bidang" class="page-section hidden space-y-6">
+        <div class="app-card p-6">
+          <h2 class="font-bold text-slate-800 text-base mb-1">Bidang-Bidang Organisasi & Pengurus</h2>
+          <p class="text-xs text-slate-400 mb-4">Daftar Bidang Resmi PD IPARI Kabupaten Bangkalan beserta Anggotanya</p>
+          <div id="container-bidang-page" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 5: TEMPAT TUGAS (KUA) ================= -->
+      <section id="page-kua" class="page-section hidden space-y-6">
+        <div class="app-card p-6">
+          <h2 class="font-bold text-slate-800 text-base mb-1">Tempat Tugas (KUA Kecamatan)</h2>
+          <p class="text-xs text-slate-400 mb-4">Daftar Penyuluh Agama Lengkap berdasarkan KUA Tempat Tugas di Kabupaten Bangkalan</p>
+          <div id="container-kua-page" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 6: AGENDA KEGIATAN ================= -->
+      <section id="page-agenda" class="page-section hidden space-y-6">
+        <div class="app-card p-6 bg-gradient-to-r from-teal-900 to-slate-800 text-white">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-teal-300">Kegiatan Terdekat</span>
+          <h3 class="font-bold text-base mt-1">Binrohtal Polres & Rutan Class IIB Bangkalan</h3>
+          <p class="text-xs text-slate-300">Jadwal Rutin Penyuluhan Agama</p>
+          
+          <div class="grid grid-cols-4 gap-2 text-center mt-4 max-w-xs">
+            <div class="bg-white/10 p-2 rounded-xl"><span id="cd-days" class="font-black text-lg">00</span><p class="text-[9px] text-teal-200">Hari</p></div>
+            <div class="bg-white/10 p-2 rounded-xl"><span id="cd-hours" class="font-black text-lg">00</span><p class="text-[9px] text-teal-200">Jam</p></div>
+            <div class="bg-white/10 p-2 rounded-xl"><span id="cd-mins" class="font-black text-lg">00</span><p class="text-[9px] text-teal-200">Menit</p></div>
+            <div class="bg-white/10 p-2 rounded-xl"><span id="cd-secs" class="font-black text-lg">00</span><p class="text-[9px] text-teal-200">Detik</p></div>
+          </div>
+        </div>
+
+        <div class="app-card p-6">
+          <h3 class="font-bold text-slate-800 text-sm mb-3">Daftar Agenda PD IPARI Bangkalan</h3>
+          <div id="container-agenda-list" class="space-y-3 text-xs"></div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 7: NOTULENSI RAPAT ================= -->
+      <section id="page-notulensi" class="page-section hidden space-y-6">
+        <div class="app-card p-6">
+          <h2 class="font-bold text-slate-800 text-base mb-4">Notulensi Rapat Terkini</h2>
+          <div id="container-notulensi" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 8: MATERI PENYULUHAN ================= -->
+      <section id="page-materi" class="page-section hidden space-y-6">
+        <div class="app-card p-6">
+          <h2 class="font-bold text-slate-800 text-base mb-4">Materi Penyuluhan (PDF)</h2>
+          <div id="container-materi" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 9: TUTORIAL & LAYANAN ================= -->
+      <section id="page-tutorial" class="page-section hidden space-y-6">
+        <div class="app-card p-6">
+          <h2 class="font-bold text-slate-800 text-base mb-2">Tutorial & Layanan Aplikasi Penyuluh</h2>
+          <p class="text-xs text-slate-400 mb-4">Panduan resmi pengisian kinerja dan download dokumen IPARI</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <a href="https://pusaka.kemenag.go.id" target="_blank" class="p-4 bg-slate-50 border rounded-xl hover:bg-teal-50 transition flex items-center gap-3">
+              <ion-icon name="cloud-download-sharp" class="text-2xl text-teal-700"></ion-icon>
+              <div>
+                <h4 class="font-bold text-slate-800">Absensi SSO Kemenag (Pusaka)</h4>
+                <p class="text-[10px] text-slate-400">Presensi kehadiran harian Kemenag</p>
+              </div>
+            </a>
+            <a href="https://ropeg.kemenag.go.id" target="_blank" class="p-4 bg-slate-50 border rounded-xl hover:bg-teal-50 transition flex items-center gap-3">
+              <ion-icon name="document-text-sharp" class="text-2xl text-teal-700"></ion-icon>
+              <div>
+                <h4 class="font-bold text-slate-800">Simpeg 5 & E-PA Kemenag</h4>
+                <p class="text-[10px] text-slate-400">Update data simpeg & laporan e-PA</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- MOBILE FLOATING BOTTOM NAVBAR -->
+    <nav class="md:hidden fixed bottom-3 left-3 right-3 bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-2xl p-2 shadow-2xl flex items-center justify-around z-40">
+      <button onclick="switchTab('profil')" id="mob-nav-profil" class="flex flex-col items-center gap-0.5 text-teal-800 p-1 font-bold text-[10px]">
+        <ion-icon name="person-sharp" class="text-lg"></ion-icon>
+        <span>Profil</span>
+      </button>
+      <button onclick="switchTab('sekretariat')" id="mob-nav-sekretariat" class="flex flex-col items-center gap-0.5 text-slate-400 p-1 text-[10px]">
+        <ion-icon name="document-text-sharp" class="text-lg"></ion-icon>
+        <span>Surat</span>
+      </button>
+      <button onclick="switchTab('bidang')" id="mob-nav-bidang" class="flex flex-col items-center gap-0.5 text-slate-400 p-1 text-[10px]">
+        <ion-icon name="grid-sharp" class="text-lg"></ion-icon>
+        <span>Bidang</span>
+      </button>
+      <button onclick="switchTab('kua')" id="mob-nav-kua" class="flex flex-col items-center gap-0.5 text-slate-400 p-1 text-[10px]">
+        <ion-icon name="business-sharp" class="text-lg"></ion-icon>
+        <span>KUA</span>
+      </button>
+      <button onclick="switchTab('agenda')" id="mob-nav-agenda" class="flex flex-col items-center gap-0.5 text-slate-400 p-1 text-[10px]">
+        <ion-icon name="calendar-sharp" class="text-lg"></ion-icon>
+        <span>Agenda</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- JavaScript App Logic (Terhubung ke GAS via fetch) -->
+  <script>
+    // =====================================================================
+    // TEMPEL LINK WEB APP GAS (/exec) ANDA DI BARIS BAWAH INI:
+    // =====================================================================
+    const GAS_API_URL = 'TEMPEL_LINK_WEB_APP_GAS_ANDA_DI_SINI';
+
+    let GLOBAL_DATA = {};
+    let CURRENT_USER = null;
+
+    window.onload = async function() {
+      const errEl = document.getElementById('login-error');
+      const selectEl = document.getElementById('login-user-select');
+
+      try {
+        const response = await fetch(GAS_API_URL);
+        const data = await response.json();
+
+        GLOBAL_DATA = data;
+        populateUserDropdown(data.anggota || []);
+        renderProfilKuaCapsules(data.kua || [], data.anggota || []);
+        renderBidangPage(data.bidang || [], data.anggota || []);
+        renderKuaPage(data.kua || [], data.anggota || []);
+        renderAgendaList(data.agenda || []);
+        renderNotulensiPage(data.notulensi || []);
+        renderMateriPage(data.materi || []);
+        startCountdown();
+
+        const savedUserId = localStorage.getItem('ipari_user_id');
+        if (savedUserId && data.anggota) {
+          const user = data.anggota.find(u => String(u['ID Anggota']) === String(savedUserId));
+          if (user) setLoggedInUser(user);
+        }
+      } catch (error) {
+        selectEl.innerHTML = '<option value="">-- Gagal memuat database --</option>';
+        errEl.textContent = 'Gagal terhubung ke Google Sheets. Pastikan GAS_API_URL sudah benar.';
+        errEl.classList.remove('hidden');
+      }
+    };
+
+    function populateUserDropdown(anggotaList) {
+      const select = document.getElementById('login-user-select');
+      const suratSelect = document.getElementById('surat-penerima');
+      select.innerHTML = '<option value="">-- Pilih Nama Anda --</option>';
+      suratSelect.innerHTML = '';
+
+      anggotaList.forEach(u => {
+        const opt = document.createElement('option');
+        opt.value = u['ID Anggota'];
+        opt.textContent = `${u['Nama Lengkap Beserta Gelar']} (${u['KUA Kecamatan (Tempat Tugas)'] || '-'})`;
+        select.appendChild(opt);
+
+        const opt2 = document.createElement('option');
+        opt2.value = u['Nama Lengkap Beserta Gelar'];
+        opt2.textContent = u['Nama Lengkap Beserta Gelar'];
+        suratSelect.appendChild(opt2);
+      });
+    }
+
+    async function handleLogin() {
+      const selectedId = document.getElementById('login-user-select').value;
+      const pass = document.getElementById('login-password').value;
+      const errEl = document.getElementById('login-error');
+      const btnLogin = document.getElementById('btn-login');
+      const btnText = document.getElementById('btn-login-text');
+
+      errEl.classList.add('hidden');
+
+      if (!selectedId) {
+        errEl.textContent = 'Pilih nama penyuluh terlebih dahulu!';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      btnLogin.disabled = true;
+      btnText.textContent = 'MEMERIKSA AKSES...';
+
+      try {
+        const response = await fetch(GAS_API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'login',
+            id: selectedId,
+            password: pass
+          })
+        });
+        const res = await response.json();
+
+        if (res.success) {
+          localStorage.setItem('ipari_user_id', res.user['ID Anggota']);
+          setLoggedInUser(res.user);
+        } else {
+          errEl.textContent = res.message;
+          errEl.classList.remove('hidden');
+        }
+      } catch (error) {
+        errEl.textContent = 'Terjadi gangguan koneksi saat login. Coba lagi.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btnLogin.disabled = false;
+        btnText.textContent = 'MASUK DASHBOARD';
+      }
+    }
+
+    function setLoggedInUser(user) {
+      CURRENT_USER = user;
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-dashboard').classList.remove('hidden');
+      document.getElementById('screen-dashboard').classList.add('flex');
+
+      document.getElementById('user-nama').textContent = user['Nama Lengkap Beserta Gelar'];
+      document.getElementById('user-nip').textContent = `NIP: ${user['NIP / NUPTK'] || '-'}`;
+      document.getElementById('user-kua').textContent = `KUA: ${user['KUA Kecamatan (Tempat Tugas)'] || '-'}`;
+      document.getElementById('user-status').textContent = `Status: ${user['Status Pegawai'] || '-'}`;
+      document.getElementById('user-hp').textContent = `WA: ${user['No. WhatsApp'] || '-'}`;
+
+      document.getElementById('side-nama').textContent = user['Nama Lengkap Beserta Gelar'];
+      document.getElementById('side-avatar').textContent = user['Nama Lengkap Beserta Gelar'].charAt(0);
+
+      const imgEl = document.getElementById('user-avatar');
+      const defEl = document.getElementById('user-avatar-default');
+      const fotoUrl = user['Foto Profil (Link Drive)'];
+
+      if (fotoUrl && fotoUrl.trim() !== '') {
+        imgEl.src = fotoUrl;
+        imgEl.classList.remove('hidden');
+        defEl.classList.add('hidden');
+      } else {
+        imgEl.classList.add('hidden');
+        defEl.classList.remove('hidden');
+      }
+    }
+
+    function handleLogout() {
+      localStorage.removeItem('ipari_user_id');
+      location.reload();
+    }
+
+    function switchTab(tabId) {
+      const pages = ['profil', 'sekretariat', 'struktur', 'bidang', 'kua', 'agenda', 'notulensi', 'materi', 'tutorial'];
+      
+      pages.forEach(p => {
+        const pageEl = document.getElementById(`page-${p}`);
+        const navEl = document.getElementById(`nav-${p}`);
+        const mobNavEl = document.getElementById(`mob-nav-${p}`);
+
+        if (pageEl) pageEl.classList.add('hidden');
+        if (navEl) navEl.classList.remove('active');
+        if (mobNavEl) {
+          mobNavEl.classList.remove('text-teal-800', 'font-bold');
+          mobNavEl.classList.add('text-slate-400');
+        }
+      });
+
+      const activePage = document.getElementById(`page-${tabId}`);
+      const activeNav = document.getElementById(`nav-${tabId}`);
+      const activeMobNav = document.getElementById(`mob-nav-${tabId}`);
+
+      if (activePage) activePage.classList.remove('hidden');
+      if (activeNav) activeNav.classList.add('active');
+      if (activeMobNav) {
+        activeMobNav.classList.remove('text-slate-400');
+        activeMobNav.classList.add('text-teal-800', 'font-bold');
+      }
+    }
+
+    function renderProfilKuaCapsules(kuaList, anggotaList) {
+      const container = document.getElementById('profil-kua-capsules');
+      container.innerHTML = '';
+
+      const uniqueKuas = Array.from(new Set(
+        anggotaList.map(a => String(a['KUA Kecamatan (Tempat Tugas)'] || '').trim())
+      )).filter(name => name !== '' && name !== '-').sort();
+
+      uniqueKuas.forEach(nameKua => {
+        const count = anggotaList.filter(a => String(a['KUA Kecamatan (Tempat Tugas)']).trim() === nameKua).length;
+
+        const btn = document.createElement('button');
+        btn.className = 'ios-pill bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-800 font-semibold text-xs px-3.5 py-1.5 border border-slate-200 flex items-center gap-2 shadow-sm transition';
+        btn.innerHTML = `<span>${nameKua}</span> <span class="bg-teal-700 text-white font-bold text-[9px] px-2 py-0.2 rounded-full">${count}</span>`;
+        btn.onclick = () => showProfilKuaResult(nameKua, anggotaList);
+        container.appendChild(btn);
+      });
+    }
+
+    function showProfilKuaResult(kuaName, anggotaList) {
+      const filtered = anggotaList.filter(a => String(a['KUA Kecamatan (Tempat Tugas)']).trim() === String(kuaName).trim());
+      
+      document.getElementById('selected-kua-title').textContent = `Daftar Penyuluh di ${kuaName}`;
+      document.getElementById('selected-kua-count').textContent = `${filtered.length} Penyuluh`;
+
+      const listContainer = document.getElementById('selected-kua-list');
+      listContainer.innerHTML = '';
+
+      if (filtered.length === 0) {
+        listContainer.innerHTML = '<p class="text-xs text-slate-400 italic">Belum ada anggota penyuluh terdaftar di KUA ini.</p>';
+      } else {
+        filtered.forEach(u => {
+          const card = document.createElement('div');
+          card.className = 'p-3 bg-slate-50 border rounded-xl text-xs space-y-1';
+          card.innerHTML = `
+            <h5 class="font-bold text-slate-800">${u['Nama Lengkap Beserta Gelar']}</h5>
+            <p class="text-slate-500">NIP: ${u['NIP / NUPTK'] || '-'}</p>
+            <p class="text-teal-700 font-medium">Status: ${u['Status Pegawai'] || 'Penyuluh'} | WA: ${u['No. WhatsApp'] || '-'}</p>
+          `;
+          listContainer.appendChild(card);
+        });
+      }
+
+      document.getElementById('profil-kua-result').classList.remove('hidden');
+    }
+
+    function renderBidangPage(bidangList, anggotaList) {
+      const container = document.getElementById('container-bidang-page');
+      container.innerHTML = '';
+
+      bidangList.forEach(b => {
+        const card = document.createElement('div');
+        card.className = 'p-4 border rounded-xl bg-slate-50 space-y-3';
+
+        const ketua = b['Ketua Bidang (NIP / Nama)'] || 'Belum Ditentukan';
+        const anggotaRaw = String(b['Anggota Bidang (Daftar ID / NIP / Nama)'] || '').trim();
+        
+        let anggotaListHtml = '<p class="text-slate-400 italic text-[11px]">Belum ada anggota terdaftar</p>';
+        if (anggotaRaw) {
+          const items = anggotaRaw.split(/[,;\n]/).map(s => s.trim()).filter(s => s !== '');
+          anggotaListHtml = '<ul class="space-y-1 list-disc pl-4 text-[11px] text-slate-600">';
+          items.forEach(it => {
+            const matchUser = anggotaList.find(a => a['Nama Lengkap Beserta Gelar'].toLowerCase().includes(it.toLowerCase()));
+            const kuaInfo = matchUser ? `(${matchUser['KUA Kecamatan (Tempat Tugas)']})` : '';
+            anggotaListHtml += `<li><b>${it}</b> ${kuaInfo}</li>`;
+          });
+          anggotaListHtml += '</ul>';
+        }
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between border-b pb-2">
+            <span class="bg-teal-700 text-white font-bold text-[10px] px-2 py-0.5 rounded">${b['ID Bidang']}</span>
+            <span class="font-bold text-slate-800 text-xs">${b['Nama Bidang / Divisi']}</span>
+          </div>
+          <p class="text-[11px] text-slate-500">${b['Tupoksi & Deskripsi Bidang']}</p>
+          <div class="bg-white p-2.5 rounded-lg border text-xs">
+            <p class="font-bold text-teal-800 text-[11px]">Ketua Bidang:</p>
+            <p class="font-semibold text-slate-700 text-xs">${ketua}</p>
+          </div>
+          <div class="text-xs">
+            <p class="font-bold text-slate-700 mb-1">Daftar Anggota Bidang:</p>
+            ${anggotaListHtml}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderKuaPage(kuaList, anggotaList) {
+      const container = document.getElementById('container-kua-page');
+      container.innerHTML = '';
+
+      const uniqueKuas = Array.from(new Set(
+        anggotaList.map(a => String(a['KUA Kecamatan (Tempat Tugas)'] || '').trim())
+      )).filter(name => name !== '' && name !== '-').sort();
+
+      uniqueKuas.forEach(nameKua => {
+        const penyuluhDiKua = anggotaList.filter(a => String(a['KUA Kecamatan (Tempat Tugas)']).trim() === nameKua);
+
+        let listHtml = '';
+        penyuluhDiKua.forEach(p => {
+          listHtml += `
+            <div class="p-2.5 bg-white rounded-lg border text-xs flex justify-between items-center">
+              <div>
+                <p class="font-bold text-slate-800">${p['Nama Lengkap Beserta Gelar']}</p>
+                <p class="text-[10px] text-slate-400">NIP: ${p['NIP / NUPTK'] || '-'} | Status: ${p['Status Pegawai'] || '-'}</p>
+              </div>
+              <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-1 rounded font-semibold">${p['No. WhatsApp'] || '-'}</span>
+            </div>
+          `;
+        });
+
+        const card = document.createElement('div');
+        card.className = 'p-4 border rounded-xl bg-slate-50 space-y-3';
+        card.innerHTML = `
+          <div class="flex justify-between items-center border-b pb-2">
+            <div>
+              <h4 class="font-bold text-slate-800 text-xs">${nameKua}</h4>
+            </div>
+            <span class="bg-teal-800 text-white font-bold text-xs px-2.5 py-1 rounded-full">${penyuluhDiKua.length} Penyuluh</span>
+          </div>
+          <div class="space-y-1.5">
+            ${listHtml}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderAgendaList(agendaList) {
+      const container = document.getElementById('container-agenda-list');
+      container.innerHTML = '';
+      agendaList.forEach(a => {
+        const item = document.createElement('div');
+        item.className = 'p-3 bg-slate-50 border rounded-xl flex justify-between items-center';
+        item.innerHTML = `
+          <div>
+            <span class="font-bold text-teal-800 text-[10px]">${a['Kategori'] || 'Agenda'}</span>
+            <h4 class="font-bold text-slate-800">${a['Nama Kegiatan / Agenda']}</h4>
+            <p class="text-slate-400 text-[10px]">${a['Tanggal']} | ${a['Lokasi / Tempat']}</p>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function renderNotulensiPage(notulensiList) {
+      const container = document.getElementById('container-notulensi');
+      container.innerHTML = '';
+      notulensiList.forEach(n => {
+        const item = document.createElement('div');
+        item.className = 'p-4 bg-slate-50 border rounded-xl text-xs space-y-1';
+        item.innerHTML = `
+          <h4 class="font-bold text-slate-800">${n['Agenda Rapat']}</h4>
+          <p class="text-slate-400 text-[10px]">Tanggal: ${n['Tanggal Rapat']}</p>
+          <p><b>Poin Keputusan:</b> ${n['Poin Keputusan / Hasil']}</p>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function renderMateriPage(materiList) {
+      const container = document.getElementById('container-materi');
+      container.innerHTML = '';
+      materiList.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'p-4 border rounded-xl bg-slate-50 flex items-center justify-between';
+        card.innerHTML = `
+          <div>
+            <h4 class="font-bold text-slate-800 text-xs">${m['Judul Materi / Assets']}</h4>
+            <p class="text-[10px] text-slate-400">${m['Kategori'] || 'Dokumen'}</p>
+          </div>
+          <a href="${m['Link Drive File'] || '#'}" target="_blank" class="bg-teal-700 text-white font-bold text-[10px] px-3 py-1.5 rounded-lg">Download PDF</a>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function startCountdown() {
+      const targetDate = new Date();
+      targetDate.setDate(targetDate.getDate() + (4 + 7 - targetDate.getDay()) % 7);
+      targetDate.setHours(08, 00, 00);
+
+      setInterval(() => {
+        const now = new Date().getTime();
+        const diff = targetDate - now;
+
+        if (diff > 0) {
+          document.getElementById('cd-days').textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+          document.getElementById('cd-hours').textContent = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+          document.getElementById('cd-mins').textContent = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+          document.getElementById('cd-secs').textContent = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
+        }
+      }, 1000);
+    }
+
+    function prosesSurat(format) {
+      const mode = document.querySelector('input[name="mode-surat"]:checked').value;
+      const jenis = document.getElementById('surat-jenis').value;
+      alert(`Memproses pembuatan ${jenis} (${mode === 'full' ? 'Full Otomatis' : 'Kerangka Resmi'}) dalam format ${format.toUpperCase()}...`);
+    }
+  </script>
+</body>
+</html>
